@@ -18,7 +18,6 @@ public class Main {
         for (int i = 0; i < itemPesanan.length; i += 2) {
             String namaPesanan = itemPesanan[i];
             
-            
             int jumlahPorsi = 1; 
             if (i + 1 < itemPesanan.length) {
                 jumlahPorsi = Integer.parseInt(itemPesanan[i + 1]);
