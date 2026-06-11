@@ -2,61 +2,48 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+
+        String[] menu = {"Soto", "Rawon", "Pecel", "Bakso", "Siomay"};
+        int[] harga = {15000, 20000, 10000, 12500, 25000};
         
-        int[][] peta = {
-            {1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1}, 
-            {1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1},
-            {1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1},
-            {1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1},
-            {1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1},
-            {1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1}  
-        };
-
+        Scanner scanner = new Scanner(System.in);
         
-        int baris = 5; 
-        int kolom = 11; 
-        int tenaga = 100; 
+        System.out.print("Menu makanan yang dipesan (contoh: Soto 1 Rawon 2 atau Soto): ");
+        String input = scanner.nextLine();
+        String[] itemPesanan = input.split(" ");
+        System.out.println("\nOutput :");
+        System.out.println("Total Seluruh Menu:");
+        int totalSeluruh = 0;
 
-        try (Scanner input = new Scanner(System.in)) {
-            System.out.println("---Riyani Mendaki Semeru ---");
-            System.out.println("Mulai dari P1. Tenaga: " + tenaga);
-
+        for (int i = 0; i < itemPesanan.length; i += 2) {
+            String namaPesanan = itemPesanan[i];
             
-            while (tenaga > 0) {
-                System.out.print("Masukkan langkah (L/R/U/D) atau 'S' untuk Istirahat: ");
-                char langkah = input.next().toUpperCase().charAt(0);
-
-                if (langkah == 'S') {
-                    if(kolom == 11 && baris == 5 || kolom == 0 && baris == 5 || kolom == 6 && baris == 4 || kolom == 2 && baris == 3 || kolom == 5 && baris== 2 || kolom == 7 && baris== 1 || kolom == 0 && baris== 0){
-                    tenaga += 10;
-                    System.out.println("Istirahat sejenak... Tenaga bertambah jadi: " + tenaga);
-                    continue; 
-                    }else{
-                        System.out.println("Mohon maaf, istirahat hanya diperbolehkan di pos-pos yang tersedia");
-                    }
-                }
-
-                
-                if (langkah == 'U') baris--;
-                else if (langkah == 'D') baris++;
-                else if (langkah == 'L') kolom--;
-                else if (langkah == 'R') kolom++;
-
-                
-                if (baris < 0 || baris >= 6 || kolom < 0 || kolom >= 11 || peta[baris][kolom] == 0) {
-                    System.out.println("Jalur anda salah, anda masuk ke jurang/blank [" + baris + "][" + kolom + "]");
-                    break;
-                }
-
-                tenaga -= 1; 
-                System.out.println("Posisi sekarang: [" + baris + "][" + kolom + "] | Tenaga: " + tenaga);
-
-                
-                if (baris == 0 && kolom == 0) {
-                    System.out.println("Selamat Pendakian anda berhasil mencapai Puncak Mahameru, sisa tenaga anda [" + tenaga +"]");
+            
+            int jumlahPorsi = 1; 
+            if (i + 1 < itemPesanan.length) {
+                jumlahPorsi = Integer.parseInt(itemPesanan[i + 1]);
+            }
+            
+            int iMenu = -1;
+            for (int j = 0; j < menu.length; j++) {
+                if (menu[j].equalsIgnoreCase(namaPesanan)) {
+                    iMenu = j;
                     break;
                 }
             }
+
+            if (iMenu != -1) {
+                int hargaSatuan = harga[iMenu];
+                int subTotal = hargaSatuan * jumlahPorsi;
+                totalSeluruh += subTotal;
+
+                System.out.println("✓ " + menu[iMenu] + " @" + hargaSatuan + " * " + jumlahPorsi + " = " + subTotal);
+            } else {
+                System.out.println("✕ Menu '" + namaPesanan + "' tidak terdaftar.");
+            }
         }
+
+        System.out.println("Total = " + totalSeluruh);        
+        scanner.close();
     }
 }
